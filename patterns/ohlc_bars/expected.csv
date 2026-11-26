@@ -1,0 +1,4 @@
+symbol,day,open_price,high_price,low_price,close_price,volume
+AAA,2024-05-01,10,10.8,9.9,10.4,250
+AAA,2024-05-02,10.5,10.5,10.2,10.2,100
+BBB,2024-05-01,50,51.5,49,49,35
