@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/kaajjalchoudhary/sql-patterns-for-data-engineers/actions/workflows/ci.yml/badge.svg)](https://github.com/kaajjalchoudhary/sql-patterns-for-data-engineers/actions/workflows/ci.yml)
 
-Fifty-four SQL patterns that come up again and again in data pipelines and interviews. Each one has
+Fifty-six SQL patterns that come up again and again in data pipelines and interviews. Each one has
 sample data, a commented query and the expected result, and CI runs every query on DuckDB to
 prove it works.
 
@@ -62,6 +62,8 @@ prove it works.
 | [Column null profile](patterns/column_null_profile/query.sql) | Completeness checks on a new source or as a quality gate | `count(*) - count(col)` + `count(DISTINCT col)` |
 | [Rolling active users](patterns/rolling_active_users/query.sql) | Daily and rolling 7-day active users (DAU and WAU) with quiet days kept | date spine + range `JOIN` + `count(DISTINCT)` |
 | [Linear interpolation](patterns/linear_interpolation/query.sql) | Filling gaps in sensor or price series with time-weighted estimates | `last_value`/`first_value(... IGNORE NULLS)` + `epoch()` |
+| [OHLC bars](patterns/ohlc_bars/query.sql) | Daily open, high, low, close and volume from trades or readings | `arg_min()` / `arg_max()` on the timestamp |
+| [Late-arriving data](patterns/late_arriving_data/query.sql) | Finding dates that got rows after their partition closed and need a backfill | load time vs event date + grace window |
 
 ## Run them
 
