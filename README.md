@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/kaajjalchoudhary/sql-patterns-for-data-engineers/actions/workflows/ci.yml/badge.svg)](https://github.com/kaajjalchoudhary/sql-patterns-for-data-engineers/actions/workflows/ci.yml)
 
-Fifty-two SQL patterns that come up again and again in data pipelines and interviews. Each one has
+Fifty-four SQL patterns that come up again and again in data pipelines and interviews. Each one has
 sample data, a commented query and the expected result, and CI runs every query on DuckDB to
 prove it works.
 
@@ -60,6 +60,8 @@ prove it works.
 | [Cumulative distinct count](patterns/cumulative_distinct_count/query.sql) | Running total of unique customers, users or devices seen so far | first-seen date + running `sum()` (no `count(DISTINCT)` window) |
 | [Compare to group average](patterns/compare_to_group_average/query.sql) | Stores, products or employees above or below their group's average | `avg() OVER (PARTITION BY ...)` + `CASE` |
 | [Column null profile](patterns/column_null_profile/query.sql) | Completeness checks on a new source or as a quality gate | `count(*) - count(col)` + `count(DISTINCT col)` |
+| [Rolling active users](patterns/rolling_active_users/query.sql) | Daily and rolling 7-day active users (DAU and WAU) with quiet days kept | date spine + range `JOIN` + `count(DISTINCT)` |
+| [Linear interpolation](patterns/linear_interpolation/query.sql) | Filling gaps in sensor or price series with time-weighted estimates | `last_value`/`first_value(... IGNORE NULLS)` + `epoch()` |
 
 ## Run them
 
