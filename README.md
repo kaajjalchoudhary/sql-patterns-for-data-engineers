@@ -71,13 +71,21 @@ prove it works.
 pip install -r requirements.txt
 python run.py --list
 python run.py sessionization
-pytest            # checks every pattern against expected.csv
+python run.py --check      # every pattern vs expected.csv, with a pass/fail summary
+python run.py sessionization --check
+pytest                     # the same checks plus unit tests for the runner
 ```
 
 ## Add a pattern
 
-Create `patterns/<name>/` with `setup.sql` (tables and sample rows), `query.sql` and
-`expected.csv`. The test suite picks it up automatically.
+Create `patterns/<name>/` with `setup.sql` (tables and sample rows) and `query.sql`, then
+generate the expected result and read it through before committing it:
+
+```bash
+python run.py <name> --csv > patterns/<name>/expected.csv
+```
+
+The test suite picks the new folder up automatically.
 
 ## License
 
