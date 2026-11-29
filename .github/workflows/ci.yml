@@ -15,5 +15,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Run every pattern against its expected output
+      - name: Unit tests and every pattern against its expected output
         run: pytest -v
+      - name: Pattern summary
+        run: python run.py --check
