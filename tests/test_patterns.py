@@ -1,4 +1,3 @@
-import csv
 import sys
 from pathlib import Path
 
@@ -7,19 +6,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from run import PATTERNS, list_patterns, run, split_statements  # noqa: E402
-
-
-def _same(actual, expected: str) -> bool:
-    """Compare a DuckDB value with a CSV cell, tolerant of number and boolean formatting."""
-    if actual is None:
-        return expected == ""
-    if isinstance(actual, bool):
-        return str(actual).lower() == expected.lower()
-    try:
-        return abs(float(actual) - float(expected)) < 1e-9
-    except (TypeError, ValueError):
-        return str(actual) == expected
+from run import PATTERNS, check, list_patterns, split_statements  # noqa: E402
 
 
 def test_every_pattern_has_all_files():
@@ -30,13 +17,8 @@ def test_every_pattern_has_all_files():
 
 @pytest.mark.parametrize("name", list_patterns())
 def test_pattern_matches_expected(name):
-    columns, rows = run(name)
-    with open(PATTERNS / name / "expected.csv", newline="") as fh:
-        expected = list(csv.reader(fh))
-    assert columns == expected[0]
-    assert len(rows) == len(expected) - 1, f"{name}: got {rows}"
-    for got, want in zip(rows, expected[1:]):
-        assert all(_same(a, e) for a, e in zip(got, want)), f"{name}: got {got}, want {want}"
+    problems = check(name)
+    assert not problems, f"{name}: " + "; ".join(problems)
 
 
 def test_split_statements_ignores_semicolons_in_strings():
