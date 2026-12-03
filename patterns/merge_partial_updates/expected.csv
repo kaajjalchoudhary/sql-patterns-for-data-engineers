@@ -1,0 +1,4 @@
+customer_id,last_updated_at,email,city,tier
+1,2025-05-07 08:30:00,a.new@example.com,Hamburg,silver
+2,2025-05-06 12:00:00,b@example.com,,gold
+3,2025-05-04 15:00:00,c@example.com,Munich,silver
