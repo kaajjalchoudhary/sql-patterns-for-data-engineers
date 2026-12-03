@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/kaajjalchoudhary/sql-patterns-for-data-engineers/actions/workflows/ci.yml/badge.svg)](https://github.com/kaajjalchoudhary/sql-patterns-for-data-engineers/actions/workflows/ci.yml)
 
-Fifty-six SQL patterns that come up again and again in data pipelines and interviews. Each one has
+Fifty-eight SQL patterns that come up again and again in data pipelines and interviews. Each one has
 sample data, a commented query and the expected result, and CI runs every query on DuckDB to
 prove it works.
 
@@ -64,6 +64,8 @@ prove it works.
 | [Linear interpolation](patterns/linear_interpolation/query.sql) | Filling gaps in sensor or price series with time-weighted estimates | `last_value`/`first_value(... IGNORE NULLS)` + `epoch()` |
 | [OHLC bars](patterns/ohlc_bars/query.sql) | Daily open, high, low, close and volume from trades or readings | `arg_min()` / `arg_max()` on the timestamp |
 | [Late-arriving data](patterns/late_arriving_data/query.sql) | Finding dates that got rows after their partition closed and need a backfill | load time vs event date + grace window |
+| [Merge partial updates](patterns/merge_partial_updates/query.sql) | CDC feeds where updates carry only the changed columns | `last_value(... IGNORE NULLS)` per column + `QUALIFY` |
+| [N-day retention](patterns/n_day_retention/query.sql) | Day-1, day-7 and day-7+ retention by signup date | `date_diff('day', ...)` + `count(DISTINCT ...) FILTER` |
 
 ## Run them
 
